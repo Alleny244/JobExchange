@@ -38,4 +38,35 @@ module ApplicationHelper
   def devise_text_link_class
     "text-sm font-semibold text-indigo-600 hover:text-indigo-500"
   end
+
+  # --- App / jobs (Tailwind, aligned with Devise styling) ---
+
+  def app_shell_class
+    "mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8"
+  end
+
+  def app_shell_wide_class
+    "mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8"
+  end
+
+  def app_flash_notice_class
+    "mb-6 rounded-md bg-green-50 px-4 py-3 text-sm font-medium text-green-800 ring-1 ring-green-600/20"
+  end
+
+  def app_secondary_button_class
+    "inline-flex justify-center rounded-md bg-white px-3 py-2 text-sm font-semibold text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 hover:bg-gray-50"
+  end
+
+  def app_destroy_button_class
+    "inline-flex justify-center rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-red-500"
+  end
+
+  def job_input_class(job, attribute)
+    base = devise_input_class
+    job.errors[attribute].any? ? "#{base} ring-2 ring-red-400" : base
+  end
+
+  def job_errors_panel_class
+    "rounded-md bg-red-50 p-4 text-sm text-red-800 ring-1 ring-red-600/20"
+  end
 end

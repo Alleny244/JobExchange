@@ -1,0 +1,13 @@
+<% content_for :title, "New job" %>
+
+<div class="<%= app_shell_class %>">
+  <h1 class="<%= devise_title_class %>">New job</h1>
+
+  <div class="mt-8">
+    <%= render "form", job: @job %>
+  </div>
+
+  <div class="mt-8">
+    <%= link_to "Back to jobs", jobs_path, class: devise_text_link_class %>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<dl id="<%= dom_id job %>" class="grid gap-4 sm:grid-cols-2">
+  <div>
+    <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Link</dt>
+    <dd class="mt-1 break-all text-sm text-gray-900">
+      <% if job.link.present? %>
+        <%= link_to job.link, job.link, class: "font-medium text-indigo-600 hover:text-indigo-500", target: "_blank", rel: "noopener noreferrer" %>
+      <% else %>
+        <span class="text-gray-400">—</span>
+      <% end %>
+    </dd>
+  </div>
+  <div>
+    <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Company</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= job.company_name.presence || "—" %></dd>
+  </div>
+  <div>
+    <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Job ID</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= job.job_id.presence || "—" %></dd>
+  </div>
+  <div>
+    <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Job title</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= job.job_title.presence || "—" %></dd>
+  </div>
+  <div class="sm:col-span-2">
+    <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Years of experience</dt>
+    <dd class="mt-1 text-sm text-gray-900"><%= job.yoe.presence || "—" %></dd>
+  </div>
+</dl>

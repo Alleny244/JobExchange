@@ -1,0 +1,15 @@
+<% content_for :title, "Edit job" %>
+
+<div class="<%= app_shell_class %>">
+  <h1 class="<%= devise_title_class %>">Edit job</h1>
+
+  <div class="mt-8">
+    <%= render "form", job: @job %>
+  </div>
+
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <%= link_to "Show this job", @job, class: devise_text_link_class %>
+    <span class="hidden text-gray-300 sm:inline" aria-hidden="true">·</span>
+    <%= link_to "Back to jobs", jobs_path, class: devise_text_link_class %>
+  </div>
+</div>

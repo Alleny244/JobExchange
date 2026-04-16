@@ -1,0 +1,53 @@
+<%= form_with(model: job, class: "space-y-6") do |form| %>
+  <% if job.errors.any? %>
+    <div id="error_explanation" class="<%= job_errors_panel_class %>">
+      <h2 class="font-semibold text-red-900">
+        <%= pluralize(job.errors.count, "error") %> prohibited this job from being saved:
+      </h2>
+      <ul class="mt-2 list-inside list-disc space-y-1">
+        <% job.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :link, class: devise_label_class %>
+    <div class="mt-2">
+      <%= form.text_field :link, class: job_input_class(job, :link), placeholder: "https://..." %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :company_name, class: devise_label_class %>
+    <div class="mt-2">
+      <%= form.text_field :company_name, class: job_input_class(job, :company_name), placeholder: "Company name" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :job_id, class: devise_label_class %>
+    <div class="mt-2">
+      <%= form.text_field :job_id, class: job_input_class(job, :job_id), placeholder: "Job ID" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :job_title, class: devise_label_class %>
+    <div class="mt-2">
+      <%= form.text_field :job_title, class: job_input_class(job, :job_title), placeholder: "Job title" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :yoe, "Years of experience", class: devise_label_class %>
+    <div class="mt-2">
+      <%= form.text_field :yoe, class: job_input_class(job, :yoe), placeholder: "e.g. 3–5" %>
+    </div>
+  </div>
+
+  <div class="pt-2">
+    <%= form.submit class: devise_primary_button_class %>
+  </div>
+<% end %>

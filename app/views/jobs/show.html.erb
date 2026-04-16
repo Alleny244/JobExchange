@@ -1,0 +1,21 @@
+<% content_for :title, "Job" %>
+
+<div class="<%= app_shell_class %>">
+  <% if notice.present? %>
+    <p class="<%= app_flash_notice_class %>" id="notice"><%= notice %></p>
+  <% end %>
+
+  <h1 class="<%= devise_title_class %>">Job</h1>
+
+  <div class="mt-8 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <%= render @job %>
+  </div>
+
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+    <%= link_to "Edit this job", edit_job_path(@job), class: "#{app_secondary_button_class} w-full text-center sm:w-auto" %>
+    <%= link_to "Back to jobs", jobs_path, class: "#{app_secondary_button_class} w-full text-center sm:w-auto" %>
+    <%= button_to "Destroy this job", @job, method: :delete,
+        class: "#{app_destroy_button_class} w-full sm:w-auto",
+        data: { turbo_confirm: "Are you sure?" } %>
+  </div>
+</div>
