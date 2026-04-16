@@ -13,6 +13,16 @@
   </div>
 
   <div>
+    <%= f.label :role, class: devise_label_class %>
+    <div class="mt-2">
+      <%= f.select :role,
+          options_for_select([["Recruiter", "recruiter"], ["Applier", "applier"]], resource.role),
+          { prompt: "Select role" },
+          { class: devise_input_class, required: true } %>
+    </div>
+  </div>
+
+  <div>
     <%= f.label :password, class: devise_label_class %>
     <% if @minimum_password_length %>
       <p class="<%= devise_hint_class %>"><%= @minimum_password_length %> characters minimum</p>

@@ -1,0 +1,36 @@
+<% content_for :title, "Profile" %>
+
+<div class="<%= app_shell_class %>">
+  <h1 class="<%= devise_title_class %>">Profile</h1>
+
+  <div class="mt-8 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <dl class="grid gap-4 sm:grid-cols-2">
+      <div class="sm:col-span-2">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Email</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= current_user.email %></dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Member since</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= l(current_user.created_at.to_date, format: :long) %></dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">Last sign in</dt>
+        <dd class="mt-1 text-sm text-gray-900">
+          <% if current_user.respond_to?(:last_sign_in_at) && current_user.last_sign_in_at.present? %>
+            <%= l(current_user.last_sign_in_at.to_date, format: :long) %>
+          <% else %>
+            —
+          <% end %>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+    <%= link_to "Edit profile", edit_user_registration_path, class: app_secondary_button_class %>
+    <%= button_to "Delete profile", user_registration_path, method: :delete,
+        class: app_destroy_button_class,
+        data: { turbo_confirm: "Are you sure? This will permanently delete your account." } %>
+    <%= link_to "Back to jobs", jobs_path, class: devise_text_link_class %>
+  </div>
+</div>

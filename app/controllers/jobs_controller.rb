@@ -4,7 +4,7 @@ class JobsController < ApplicationController
 
   # GET /jobs or /jobs.json
   def index
-    @jobs = Job.all
+    @jobs = current_user.jobs
   end
 
   # GET /jobs/1 or /jobs/1.json
@@ -22,7 +22,7 @@ class JobsController < ApplicationController
 
   # POST /jobs or /jobs.json
   def create
-    @job = Job.new(job_params)
+    @job = current_user.jobs.new(job_params)
 
     respond_to do |format|
       if @job.save
@@ -61,7 +61,7 @@ class JobsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_job
-      @job = Job.find(params.expect(:id))
+      @job = current_user.jobs.find(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.
