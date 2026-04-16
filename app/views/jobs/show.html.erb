@@ -12,10 +12,23 @@
   </div>
 
   <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-    <%= link_to "Edit this job", edit_job_path(@job), class: "#{app_secondary_button_class} w-full text-center sm:w-auto" %>
+    <% if policy(@job).edit? %>
+      <%= link_to "Edit this job", edit_job_path(@job), class: "#{app_secondary_button_class} w-full text-center sm:w-auto" %>
+    <% end %>
     <%= link_to "Back to jobs", jobs_path, class: "#{app_secondary_button_class} w-full text-center sm:w-auto" %>
-    <%= button_to "Destroy this job", @job, method: :delete,
-        class: "#{app_destroy_button_class} w-full sm:w-auto",
-        data: { turbo_confirm: "Are you sure?" } %>
+    <% if policy(@job).destroy? %>
+      <%= button_to "Destroy this job", @job, method: :delete,
+          class: "#{app_destroy_button_class} w-full sm:w-auto",
+          data: { turbo_confirm: "Are you sure?" } %>
+    <% end %>
+    <% if policy(@job).applied? %>
+      <span class="inline-flex w-full items-center justify-center rounded-md bg-gray-100 px-3 py-2 text-center text-sm font-semibold text-gray-600 ring-1 ring-inset ring-gray-200 sm:w-auto">
+        Already applied
+      </span>
+    <% elsif policy(@job).apply? %>
+      <%= button_to "Apply for this job", apply_job_path(@job), method: :post,
+          class: "#{devise_primary_button_class} w-full sm:inline-flex sm:w-auto",
+          data: { turbo_confirm: "Submit your interest for this job?" } %>
+    <% end %>
   </div>
 </div>

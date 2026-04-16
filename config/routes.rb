@@ -1,5 +1,9 @@
 Rails.application.routes.draw do
-  resources :jobs
+  resources :jobs do
+    member do
+      post :apply
+    end
+  end
   resource :profile, only: :show
   devise_for :users
 

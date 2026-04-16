@@ -3,13 +3,21 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   # Changes to the importmap will invalidate the etag for HTML responses
-  # include Pundit::Authorization
+  # Use ::Pundit so Ruby does not resolve Pundit under ApplicationController first.
+  include ::Pundit::Authorization
   stale_when_importmap_changes
 
   layout :resolve_layout
   before_action :configure_permitted_parameters, if: :devise_controller?
 
+  rescue_from ::Pundit::NotAuthorizedError, with: :user_not_authorized
+
   private
+
+  def user_not_authorized
+    flash[:alert] = "You are not allowed to do that."
+    redirect_back fallback_location: jobs_path
+  end
 
   def resolve_layout
     devise_controller? ? "devise" : "application"
